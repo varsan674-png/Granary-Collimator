@@ -38,8 +38,8 @@
         <p class="puzzle-help">Click tiles to rotate. Route grain from IN to the silo.</p>
       </section>
       <section class="tutorial-panel" aria-label="Level 1 alignment tutorial">
-        <div class="tutorial-kicker">LEVEL 1 // TRAINING</div>
-        <h2>Controlled Alignment</h2>
+        <div class="tutorial-kicker" id="tutorialLevel">LEVEL 1 // TRAINING</div>
+        <h2 id="tutorialTitle">Controlled Alignment</h2>
         <ol id="tutorialSteps">
           <li class="active" data-step="1"><span>01</span> Observe the target apertures.</li>
           <li data-step="2"><span>02</span> Nudge the ray array into alignment.</li>
@@ -58,6 +58,15 @@
           <button id="lockAlignment" type="button">LOCK</button>
           <button id="alignRight" type="button" aria-label="Move alignment right">▶</button>
         </div>
+        <div class="pressure-section" id="pressureSection" hidden>
+          <div class="alignment-readout">
+            <span>SYSTEM PRESSURE</span>
+            <strong id="pressureValue">0%</strong>
+          </div>
+          <div class="pressure-meter"><div id="pressureBar"></div></div>
+          <div class="finale-readout">FINALE HOLD <strong id="finaleHold">0.0 s</strong></div>
+        </div>
+        <button id="levelTwoButton" class="level-two-button" type="button" hidden>ENTER LEVEL 2 // HIGH-PRESSURE FINALE</button>
         <p id="tutorialMessage" class="tutorial-message">Use arrow keys or controls to center the array.</p>
       </section>
       <div class="setting-label">

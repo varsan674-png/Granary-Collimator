@@ -157,6 +157,13 @@ canvas { width: 100%; height: 100%; display: block; }
 .alignment-controls { display: grid; grid-template-columns: 38px 1fr 38px; gap: 6px; }
 .alignment-controls button { padding: 7px 5px; }
 .tutorial-message { min-height: 20px; margin: 8px 0 0; color: #858b82; font-size: 8px; line-height: 1.35; }
+.level-two-button { width: 100%; margin-top: 9px; border-color: #a85c45; color: #dfae62; }
+.pressure-section { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line); }
+.pressure-meter { height: 7px; margin-top: 5px; border: 1px solid #55584f; background: #24251f; }
+.pressure-meter div { width: 0; height: 100%; background: #df6a48; box-shadow: 0 0 8px rgba(223,106,72,.65); }
+.finale-readout { display: flex; justify-content: space-between; margin-top: 6px; color: #858b82; font-size: 8px; letter-spacing: .08em; }
+.finale-readout strong { color: #df6a48; }
+.tutorial-panel.level-two { border-color: rgba(223,106,72,.65); }
 
 .scanlines {
   position: absolute;

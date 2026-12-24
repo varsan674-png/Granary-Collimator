@@ -12,6 +12,10 @@ let time = 0;
 let dpr = 1;
 let alignmentOffset = -18;
 let alignmentLocked = false;
+let currentLevel = 1;
+let highPressureStarted = false;
+let pressure = 0;
+let finaleHold = 0;
 
 function resize() {
   dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -325,6 +329,7 @@ function render() {
   const rect = canvas.getBoundingClientRect();
   if (!paused) time += .016;
   drawScene(rect.width, rect.height);
+  updateHighPressure();
   const minutes = (402 + Math.floor(time * 2)) % 1440;
   clock.textContent = `${String(Math.floor(minutes/60)).padStart(2,"0")}:${String(minutes%60).padStart(2,"0")}`;
   if (puzzleStatus.textContent !== "FLOW ONLINE") {
@@ -454,6 +459,14 @@ const alignmentValue = document.getElementById("alignmentValue");
 const alignmentMarker = document.getElementById("alignmentMarker");
 const tutorialMessage = document.getElementById("tutorialMessage");
 const tutorialSteps = [...document.querySelectorAll("#tutorialSteps li")];
+const levelTwoButton = document.getElementById("levelTwoButton");
+const tutorialPanel = document.querySelector(".tutorial-panel");
+const tutorialLevel = document.getElementById("tutorialLevel");
+const tutorialTitle = document.getElementById("tutorialTitle");
+const pressureSection = document.getElementById("pressureSection");
+const pressureValue = document.getElementById("pressureValue");
+const pressureBar = document.getElementById("pressureBar");
+const finaleHoldDisplay = document.getElementById("finaleHold");
 
 function updateAlignmentTutorial() {
   const clamped = Math.max(-36, Math.min(36, alignmentOffset));
@@ -476,10 +489,17 @@ function updateAlignmentTutorial() {
   });
 
   if (alignmentLocked) {
-    tutorialMessage.textContent = "Alignment locked. Level 1 tutorial complete.";
+    if (currentLevel === 1) {
+      tutorialMessage.textContent = "Alignment locked. Level 1 complete.";
+      levelTwoButton.hidden = false;
+    } else if (!highPressureStarted) {
+      tutorialMessage.textContent = "FINALE COMPLETE // ARRAY STABILIZED";
+    } else {
+      tutorialMessage.textContent = "High-pressure alignment stable.";
+    }
     lockAlignment.textContent = "UNLOCK";
   } else if (Math.abs(alignmentOffset) <= 3) {
-    tutorialMessage.textContent = "Center acquired. Press LOCK to complete the tutorial.";
+    tutorialMessage.textContent = currentLevel === 1 ? "Center acquired. Press LOCK to complete the tutorial." : "Center acquired. Lock to begin the finale.";
   } else {
     tutorialMessage.textContent = "Use the arrows or A/D keys to align the beams.";
   }
@@ -508,6 +528,56 @@ lockAlignment.addEventListener("click", () => {
   }
   updateAlignmentTutorial();
 });
+
+levelTwoButton.addEventListener("click", () => {
+  currentLevel = 2;
+  alignmentLocked = false;
+  alignmentOffset = 24;
+  highPressureStarted = true;
+  pressure = 42;
+  finaleHold = 0;
+  tutorialPanel.classList.add("level-two");
+  tutorialLevel.textContent = "LEVEL 2 // HIGH-PRESSURE FINALE";
+  tutorialTitle.textContent = "Final Alignment";
+  pressureSection.hidden = false;
+  levelTwoButton.hidden = true;
+  lockAlignment.textContent = "LOCK";
+  tutorialSteps.forEach((step, index) => {
+    step.classList.toggle("complete", index < 2);
+    step.classList.toggle("active", index === 2);
+  });
+  tutorialSteps[0].innerHTML = "<span>01</span> Brace against pressure drift.";
+  tutorialSteps[1].innerHTML = "<span>02</span> Re-center the unstable array.";
+  tutorialSteps[2].innerHTML = "<span>03</span> Hold alignment for the finale.";
+  tutorialMessage.textContent = "Pressure drift active. Counter it and lock the array.";
+  updateAlignmentTutorial();
+});
+
+function updateHighPressure() {
+  if (currentLevel !== 2 || !highPressureStarted) return;
+
+  pressure = Math.min(100, pressure + .035);
+  pressureValue.textContent = `${Math.round(pressure)}%`;
+  pressureBar.style.width = `${pressure}%`;
+
+  if (!alignmentLocked) {
+    const drift = Math.sin(time * 2.2) * (1.2 + pressure / 55);
+    alignmentOffset = Math.max(-36, Math.min(36, alignmentOffset + drift * .018));
+  }
+
+  if (alignmentLocked && Math.abs(alignmentOffset) <= 1) {
+    finaleHold += 1 / 60;
+  } else {
+    finaleHold = 0;
+  }
+  finaleHoldDisplay.textContent = `${Math.min(5, finaleHold).toFixed(1)} s`;
+
+  if (finaleHold >= 5) {
+    highPressureStarted = false;
+    statusText.textContent = "LEVEL 2 COMPLETE";
+  }
+  updateAlignmentTutorial();
+}
 
 window.addEventListener("keydown", event => {
   if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
