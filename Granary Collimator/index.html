@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Granary Collimator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">GRANARY DISTRICT // 07</p>
+        <h1>Terraced Grain Works</h1>
+      </div>
+      <div class="status">
+        <span class="status-dot"></span>
+        <span id="statusText">SYSTEM NOMINAL</span>
+      </div>
+    </header>
+
+    <section class="viewport" aria-label="Terraced grain elevator setting">
+      <canvas id="gameCanvas"></canvas>
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="setting-label">
+        <span>SECTOR</span>
+        <strong>TERRACES / LOWER EAST</strong>
+      </div>
+    </section>
+
+    <footer class="console">
+      <div class="readout">
+        <span>LOCAL TIME</span>
+        <strong id="clock">06:42</strong>
+      </div>
+      <div class="readout">
+        <span>GRAIN FLOW</span>
+        <strong id="flow">72%</strong>
+      </div>
+      <div class="controls">
+        <button id="pauseButton" type="button">PAUSE</button>
+        <button id="lightsButton" type="button">LIGHTS: ON</button>
+      </div>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
