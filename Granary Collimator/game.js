@@ -16,6 +16,7 @@ let currentLevel = 1;
 let highPressureStarted = false;
 let pressure = 0;
 let finaleHold = 0;
+let gameOutcome = null;
 
 function resize() {
   dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -477,6 +478,38 @@ const pressureValue = document.getElementById("pressureValue");
 const pressureBar = document.getElementById("pressureBar");
 const finaleHoldDisplay = document.getElementById("finaleHold");
 const levelSectorLabel = document.getElementById("levelSectorLabel");
+const outcomeOverlay = document.getElementById("outcomeOverlay");
+const outcomeCard = outcomeOverlay.querySelector(".outcome-card");
+const outcomeTitle = document.getElementById("outcomeTitle");
+const outcomeMessage = document.getElementById("outcomeMessage");
+
+function showOutcome(type, message, detail) {
+  if (gameOutcome) return;
+  gameOutcome = type;
+  outcomeTitle.textContent = type;
+  outcomeMessage.textContent = `${message} ${detail || ""}`;
+  outcomeCard.classList.toggle("loss", type === "LOSE");
+  outcomeOverlay.hidden = false;
+  statusText.textContent = type === "WIN" ? "LEVEL 2 COMPLETE" : "SYSTEM FAILURE";
+}
+
+function restartGame() {
+  outcomeOverlay.hidden = true;
+  gameOutcome = null;
+  finaleHold = 0;
+  pressure = 42;
+  if (currentLevel === 2) {
+    alignmentOffset = 24;
+    alignmentLocked = false;
+    highPressureStarted = true;
+  } else {
+    alignmentOffset = -18;
+    alignmentLocked = false;
+  }
+  updateAlignmentTutorial();
+}
+
+document.getElementById("restartButton").addEventListener("click", restartGame);
 
 function updateAlignmentTutorial() {
   const clamped = Math.max(-36, Math.min(36, alignmentOffset));
@@ -565,11 +598,16 @@ levelTwoButton.addEventListener("click", () => {
 });
 
 function updateHighPressure() {
-  if (currentLevel !== 2 || !highPressureStarted) return;
+  if (currentLevel !== 2 || !highPressureStarted || gameOutcome) return;
 
   pressure = Math.min(100, pressure + .035);
   pressureValue.textContent = `${Math.round(pressure)}%`;
   pressureBar.style.width = `${pressure}%`;
+  if (pressure >= 100) {
+    highPressureStarted = false;
+    showOutcome("LOSE", "Pressure limit exceeded.", "Restart the high-pressure finale.");
+    return;
+  }
 
   if (!alignmentLocked) {
     const drift = Math.sin(time * 2.2) * (1.2 + pressure / 55);
@@ -587,11 +625,16 @@ function updateHighPressure() {
   if (finaleHold >= 5) {
     highPressureStarted = false;
     statusText.textContent = "LEVEL 2 COMPLETE";
+    showOutcome("WIN", "Array stabilized.", "Final alignment sustained for 5 seconds.");
   }
   updateAlignmentTutorial();
 }
 
 window.addEventListener("keydown", event => {
+  if (event.key.toLowerCase() === "r") {
+    restartGame();
+    return;
+  }
   if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
     event.preventDefault();
     nudgeAlignment(-3);
