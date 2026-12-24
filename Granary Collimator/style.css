@@ -52,6 +52,84 @@ body {
 
 canvas { width: 100%; height: 100%; display: block; }
 
+.puzzle-panel {
+  position: absolute;
+  z-index: 3;
+  left: 18px;
+  top: 18px;
+  width: 390px;
+  padding: 10px;
+  border: 1px solid rgba(220, 226, 215, .28);
+  background: rgba(17, 18, 15, .92);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .45);
+}
+
+.puzzle-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.puzzle-heading div { display: grid; gap: 2px; }
+.puzzle-heading span { color: #858b82; font-size: 8px; letter-spacing: .18em; }
+.puzzle-heading strong { color: var(--amber); font-size: 11px; letter-spacing: .08em; }
+.puzzle-heading button { padding: 5px 7px; }
+
+.route-row { display: grid; grid-template-columns: 38px 1fr 46px; align-items: center; gap: 7px; }
+.source, .target {
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #9a7b4c;
+  color: var(--amber);
+  background: #29271f;
+  font-size: 8px;
+  letter-spacing: .08em;
+}
+.target { height: 58px; }
+
+.puzzle-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.pipe {
+  position: relative;
+  aspect-ratio: 1;
+  min-height: 56px;
+  border: 1px solid #55584f;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.025), transparent),
+    #292a25;
+  cursor: pointer;
+  transition: border-color .12s, background-color .12s;
+}
+.pipe:hover { border-color: var(--amber); }
+.pipe.connected { border-color: #d9bb77; background-color: #37372c; box-shadow: inset 0 0 12px rgba(223,174,98,.12); }
+.pipe-arm {
+  position: absolute;
+  background: #b7b3a3;
+  box-shadow: 0 0 0 1px #77756b, inset 0 0 3px #dad6c4;
+}
+.pipe-arm.n, .pipe-arm.s { width: 12px; height: 50%; left: calc(50% - 6px); }
+.pipe-arm.n { top: 0; }
+.pipe-arm.s { bottom: 0; }
+.pipe-arm.e, .pipe-arm.w { height: 12px; width: 50%; top: calc(50% - 6px); }
+.pipe-arm.e { right: 0; }
+.pipe-arm.w { left: 0; }
+.pipe-core {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: calc(50% - 8px);
+  top: calc(50% - 8px);
+  border-radius: 50%;
+  background: #c7c2ae;
+  box-shadow: 0 0 0 2px #77756b;
+}
+.puzzle-help { margin: 8px 0 0 45px; color: #858b82; font-size: 8px; letter-spacing: .06em; }
+
 .scanlines {
   position: absolute;
   inset: 0;
@@ -94,6 +172,8 @@ button:hover { border-color: var(--amber); color: var(--amber); }
 @media (max-width: 700px) {
   .game-shell { width: 100vw; min-height: 100vh; }
   .viewport { height: calc(100vh - 158px); min-height: 400px; }
+  .puzzle-panel { left: 8px; top: 8px; width: calc(100% - 16px); }
+  .pipe { min-height: 44px; }
   .topbar h1 { font-size: 16px; }
   .status { display: none; }
   .console { gap: 12px; padding: 12px; }

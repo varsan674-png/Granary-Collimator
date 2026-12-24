@@ -22,6 +22,21 @@
     <section class="viewport" aria-label="Terraced grain elevator setting">
       <canvas id="gameCanvas"></canvas>
       <div class="scanlines" aria-hidden="true"></div>
+      <section class="puzzle-panel" aria-label="Conveyor routing puzzle">
+        <div class="puzzle-heading">
+          <div>
+            <span>ROUTE CONTROL</span>
+            <strong id="puzzleStatus">CONNECT THE FLOW</strong>
+          </div>
+          <button id="resetPuzzle" type="button">RESET</button>
+        </div>
+        <div class="route-row">
+          <div class="source"><span>IN</span></div>
+          <div id="puzzleBoard" class="puzzle-board" aria-label="Rotatable conveyor tiles"></div>
+          <div class="target"><span>SILO</span></div>
+        </div>
+        <p class="puzzle-help">Click tiles to rotate. Route grain from IN to the silo.</p>
+      </section>
       <div class="setting-label">
         <span>SECTOR</span>
         <strong>TERRACES / LOWER EAST</strong>
