@@ -195,6 +195,80 @@ function drawCyanBarrierPhase(w, h) {
   ctx.restore();
 }
 
+function drawCloggedAugerHoppers(w, h) {
+  const hopperStatus = document.getElementById("hopperStatus");
+  hopperStatus.textContent = "CLOGGED × 2";
+
+  ctx.save();
+  [0, 1].forEach(index => {
+    const x = w * (.22 + index * .16);
+    const y = h * .78;
+    const width = w * .105;
+    const hopperHeight = h * .105;
+
+    ctx.fillStyle = "#34352f";
+    ctx.beginPath();
+    ctx.moveTo(x - width * .42, y - hopperHeight);
+    ctx.lineTo(x + width * .42, y - hopperHeight);
+    ctx.lineTo(x + width * .18, y);
+    ctx.lineTo(x - width * .18, y);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = "#77766d";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#9a7042";
+    ctx.beginPath();
+    ctx.moveTo(x - width * .34, y - hopperHeight * .78);
+    ctx.lineTo(x + width * .34, y - hopperHeight * .78);
+    ctx.lineTo(x + width * .26, y - hopperHeight * .58);
+    ctx.lineTo(x - width * .26, y - hopperHeight * .58);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#25261f";
+    ctx.fillRect(x - width * .16, y, width * .32, h * .08);
+    ctx.fillStyle = "#151610";
+    ctx.fillRect(x - width * .08, y + h * .018, width * .16, h * .055);
+
+    ctx.strokeStyle = "#a9a48f";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x - width * .34, y + h * .065);
+    ctx.lineTo(x + width * .55, y + h * .065);
+    ctx.stroke();
+
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#626257";
+    ctx.beginPath();
+    for (let segment = 0; segment < 7; segment++) {
+      const segmentX = x - width * .34 + segment * width * .13;
+      ctx.moveTo(segmentX, y + h * .052);
+      ctx.lineTo(segmentX + width * .09, y + h * .078);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = "#b69a68";
+    for (let grain = 0; grain < 9; grain++) {
+      const grainX = x - width * .28 + (grain * 7 + index * 3) % (width * .56);
+      const grainY = y - hopperHeight * (.12 + (grain % 4) * .13);
+      ctx.fillRect(grainX, grainY, 2, 2);
+    }
+
+    ctx.strokeStyle = "rgba(255,74,58,.9)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(x + width * .12, y - hopperHeight * .35);
+    ctx.lineTo(x + width * .28, y - hopperHeight * .23);
+    ctx.moveTo(x + width * .28, y - hopperHeight * .35);
+    ctx.lineTo(x + width * .12, y - hopperHeight * .23);
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+
 function drawScene(w, h) {
   const sky = ctx.createLinearGradient(0, 0, 0, h);
   sky.addColorStop(0, lights ? "#a8aca3" : "#252936");
@@ -231,6 +305,7 @@ function drawScene(w, h) {
   drawTargetApertures(w, h);
   drawNarrowParticleBeams(w, h);
   drawCyanBarrierPhase(w, h);
+  drawCloggedAugerHoppers(w, h);
 
   const beltY = h * .49;
   line([[w*.05,beltY],[w*.52,beltY-h*.08],[w*.88,beltY+h*.04]], "#34352f", 10);
