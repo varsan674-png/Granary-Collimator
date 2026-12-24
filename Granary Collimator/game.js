@@ -37,6 +37,49 @@ function line(points, stroke, width = 1) {
   ctx.stroke();
 }
 
+function drawChuteArrays(w, h) {
+  const arrayX = w * .72;
+  const arrayY = h * .58;
+  const bankWidth = Math.max(34, w * .045);
+  const bankHeight = h * .23;
+
+  for (let bank = 0; bank < 3; bank++) {
+    const x = arrayX + bank * bankWidth * 1.12;
+    ctx.fillStyle = "#3b3d37";
+    ctx.fillRect(x, arrayY, bankWidth, bankHeight);
+    ctx.fillStyle = "#252720";
+    ctx.fillRect(x - 3, arrayY - 7, bankWidth + 6, 7);
+
+    for (let chute = 0; chute < 4; chute++) {
+      const chuteY = arrayY + 12 + chute * ((bankHeight - 24) / 4);
+      const chuteH = bankHeight / 5.8;
+      const inlet = bankWidth * .62;
+      const outlet = bankWidth * (.22 + (chute % 2) * .04);
+
+      ctx.beginPath();
+      ctx.moveTo(x + (bankWidth - inlet) / 2, chuteY);
+      ctx.lineTo(x + (bankWidth + inlet) / 2, chuteY);
+      ctx.lineTo(x + (bankWidth + outlet) / 2, chuteY + chuteH);
+      ctx.lineTo(x + (bankWidth - outlet) / 2, chuteY + chuteH);
+      ctx.closePath();
+      ctx.fillStyle = "#181914";
+      ctx.fill();
+      ctx.strokeStyle = "#77766d";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = lights ? "rgba(223,174,98,.72)" : "rgba(223,174,98,.28)";
+      const pulse = 1 + Math.sin(time * 2 + bank + chute) * .18;
+      ctx.beginPath();
+      ctx.ellipse(x + bankWidth / 2, chuteY + chuteH * (.58 + pulse * .05), outlet * .18, chuteH * .18, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  ctx.fillStyle = "#b69a68";
+  ctx.fillRect(arrayX - 5, arrayY - 12, bankWidth * 3.36, 5);
+}
+
 function drawScene(w, h) {
   const sky = ctx.createLinearGradient(0, 0, 0, h);
   sky.addColorStop(0, lights ? "#a8aca3" : "#252936");
@@ -69,6 +112,7 @@ function drawScene(w, h) {
   ctx.fillStyle = "#34352f";
   ctx.fillRect(40,380,270,120);
   ctx.restore();
+  drawChuteArrays(w, h);
 
   const beltY = h * .49;
   line([[w*.05,beltY],[w*.52,beltY-h*.08],[w*.88,beltY+h*.04]], "#34352f", 10);
