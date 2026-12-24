@@ -80,6 +80,50 @@ function drawChuteArrays(w, h) {
   ctx.fillRect(arrayX - 5, arrayY - 12, bankWidth * 3.36, 5);
 }
 
+function drawNarrowParticleBeams(w, h) {
+  if (!lights) return;
+
+  const arrayX = w * .72;
+  const arrayY = h * .58;
+  const bankWidth = Math.max(34, w * .045);
+  const bankHeight = h * .23;
+
+  ctx.save();
+  ctx.globalCompositeOperation = "screen";
+
+  for (let bank = 0; bank < 3; bank++) {
+    const x = arrayX + bank * bankWidth * 1.12 + bankWidth / 2;
+    for (let chute = 0; chute < 4; chute++) {
+      const startY = arrayY + 12 + chute * ((bankHeight - 24) / 4) + bankHeight / 5.8 * .88;
+      const endY = Math.min(h * .94, startY + h * (.12 + (chute % 2) * .025));
+      const drift = Math.sin(time * .9 + bank * 1.7 + chute) * w * .003;
+
+      ctx.strokeStyle = "rgba(215, 245, 216, .16)";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(x + drift, startY);
+      ctx.lineTo(x + drift * .35, endY);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(228, 255, 222, .78)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x + drift, startY);
+      ctx.lineTo(x + drift * .35, endY);
+      ctx.stroke();
+
+      for (let particle = 0; particle < 5; particle++) {
+        const phase = (time * (0.32 + chute * .025) + particle * .19 + bank * .11) % 1;
+        const particleY = startY + (endY - startY) * phase;
+        const particleX = x + drift + (drift * .35 - drift) * phase;
+        ctx.fillStyle = `rgba(235,255,226,${.25 + (1 - phase) * .5})`;
+        ctx.fillRect(particleX - .7, particleY, 1.4, 2.2);
+      }
+    }
+  }
+  ctx.restore();
+}
+
 function drawScene(w, h) {
   const sky = ctx.createLinearGradient(0, 0, 0, h);
   sky.addColorStop(0, lights ? "#a8aca3" : "#252936");
@@ -113,6 +157,7 @@ function drawScene(w, h) {
   ctx.fillRect(40,380,270,120);
   ctx.restore();
   drawChuteArrays(w, h);
+  drawNarrowParticleBeams(w, h);
 
   const beltY = h * .49;
   line([[w*.05,beltY],[w*.52,beltY-h*.08],[w*.88,beltY+h*.04]], "#34352f", 10);
