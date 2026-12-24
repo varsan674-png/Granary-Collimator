@@ -156,14 +156,14 @@ function drawNarrowParticleBeams(w, h) {
   ctx.restore();
 }
 
-function drawAmberBarrierPhase(w, h) {
+function drawCyanBarrierPhase(w, h) {
   const arrayX = w * .72;
   const bankWidth = Math.max(34, w * .045);
   const arrayWidth = bankWidth * 3.36;
   const phase = time % 7;
   const active = phase < 3.8;
   const barrierPhase = document.getElementById("barrierPhase");
-  barrierPhase.textContent = active ? "AMBER / ACTIVE" : "AMBER / CLEAR";
+  barrierPhase.textContent = active ? "CYAN / ACTIVE" : "CYAN / CLEAR";
 
   if (!active) return;
 
@@ -173,16 +173,16 @@ function drawAmberBarrierPhase(w, h) {
   positions.forEach((position, index) => {
     const y = h * position + Math.sin(time * 3 + index) * 2;
     const flicker = .72 + Math.sin(time * 13 + index * 2) * .16;
-    ctx.fillStyle = `rgba(255, 174, 48, ${.17 * flicker})`;
+    ctx.fillStyle = `rgba(48, 220, 255, ${.17 * flicker})`;
     ctx.fillRect(arrayX - bankWidth * .12, y - 5, arrayWidth + bankWidth * .24, 10);
-    ctx.strokeStyle = `rgba(255, 191, 76, ${.94 * flicker})`;
+    ctx.strokeStyle = `rgba(76, 225, 255, ${.94 * flicker})`;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(arrayX - bankWidth * .12, y);
     ctx.lineTo(arrayX + arrayWidth + bankWidth * .12, y);
     ctx.stroke();
 
-    ctx.strokeStyle = `rgba(255, 223, 145, ${.48 * flicker})`;
+    ctx.strokeStyle = `rgba(145, 245, 255, ${.48 * flicker})`;
     ctx.lineWidth = .7;
     ctx.beginPath();
     for (let x = arrayX - 5; x < arrayX + arrayWidth + 5; x += 8) {
@@ -230,7 +230,7 @@ function drawScene(w, h) {
   drawChuteArrays(w, h);
   drawTargetApertures(w, h);
   drawNarrowParticleBeams(w, h);
-  drawAmberBarrierPhase(w, h);
+  drawCyanBarrierPhase(w, h);
 
   const beltY = h * .49;
   line([[w*.05,beltY],[w*.52,beltY-h*.08],[w*.88,beltY+h*.04]], "#34352f", 10);
