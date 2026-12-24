@@ -96,28 +96,26 @@ function drawNarrowParticleBeams(w, h) {
     for (let chute = 0; chute < 4; chute++) {
       const startY = arrayY + 12 + chute * ((bankHeight - 24) / 4) + bankHeight / 5.8 * .88;
       const endY = Math.min(h * .94, startY + h * (.12 + (chute % 2) * .025));
-      const drift = Math.sin(time * .9 + bank * 1.7 + chute) * w * .003;
 
       ctx.strokeStyle = "rgba(215, 245, 216, .16)";
       ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.moveTo(x + drift, startY);
-      ctx.lineTo(x + drift * .35, endY);
+      ctx.moveTo(x, startY);
+      ctx.lineTo(x, endY);
       ctx.stroke();
 
       ctx.strokeStyle = "rgba(228, 255, 222, .78)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(x + drift, startY);
-      ctx.lineTo(x + drift * .35, endY);
+      ctx.moveTo(x, startY);
+      ctx.lineTo(x, endY);
       ctx.stroke();
 
       for (let particle = 0; particle < 5; particle++) {
         const phase = (time * (0.32 + chute * .025) + particle * .19 + bank * .11) % 1;
         const particleY = startY + (endY - startY) * phase;
-        const particleX = x + drift + (drift * .35 - drift) * phase;
         ctx.fillStyle = `rgba(235,255,226,${.25 + (1 - phase) * .5})`;
-        ctx.fillRect(particleX - .7, particleY, 1.4, 2.2);
+        ctx.fillRect(x - .7, particleY, 1.4, 2.2);
       }
     }
   }
