@@ -130,6 +130,34 @@ canvas { width: 100%; height: 100%; display: block; }
 }
 .puzzle-help { margin: 8px 0 0 45px; color: #858b82; font-size: 8px; letter-spacing: .06em; }
 
+.tutorial-panel {
+  position: absolute;
+  z-index: 3;
+  right: 18px;
+  top: 18px;
+  width: 250px;
+  padding: 12px;
+  border: 1px solid rgba(223,174,98,.38);
+  background: rgba(17,18,15,.94);
+  box-shadow: 0 12px 35px rgba(0,0,0,.45);
+}
+.tutorial-kicker { color: var(--amber); font-size: 8px; letter-spacing: .18em; }
+.tutorial-panel h2 { margin: 3px 0 10px; font: 600 16px Georgia, serif; letter-spacing: .04em; }
+.tutorial-panel ol { margin: 0 0 10px; padding: 0; list-style: none; }
+.tutorial-panel li { display: grid; grid-template-columns: 26px 1fr; gap: 5px; margin: 5px 0; color: #777c73; font-size: 8px; line-height: 1.35; }
+.tutorial-panel li span { color: #777c73; }
+.tutorial-panel li.active, .tutorial-panel li.complete { color: var(--ink); }
+.tutorial-panel li.active span { color: var(--amber); }
+.tutorial-panel li.complete span { color: #86a66f; }
+.alignment-readout { display: flex; justify-content: space-between; color: #858b82; font-size: 8px; letter-spacing: .12em; }
+.alignment-readout strong { color: var(--amber); }
+.alignment-meter { position: relative; height: 8px; margin: 6px 0 9px; border: 1px solid #55584f; background: #24251f; }
+.alignment-center { position: absolute; left: 50%; top: -3px; width: 1px; height: 12px; background: #86a66f; }
+.alignment-marker { position: absolute; left: 50%; top: 1px; width: 6px; height: 4px; transform: translateX(-50%); background: var(--amber); transition: left .12s; }
+.alignment-controls { display: grid; grid-template-columns: 38px 1fr 38px; gap: 6px; }
+.alignment-controls button { padding: 7px 5px; }
+.tutorial-message { min-height: 20px; margin: 8px 0 0; color: #858b82; font-size: 8px; line-height: 1.35; }
+
 .scanlines {
   position: absolute;
   inset: 0;
@@ -173,6 +201,7 @@ button:hover { border-color: var(--amber); color: var(--amber); }
   .game-shell { width: 100vw; min-height: 100vh; }
   .viewport { height: calc(100vh - 158px); min-height: 400px; }
   .puzzle-panel { left: 8px; top: 8px; width: calc(100% - 16px); }
+  .tutorial-panel { right: 8px; top: auto; bottom: 8px; width: 230px; }
   .pipe { min-height: 44px; }
   .topbar h1 { font-size: 16px; }
   .status { display: none; }

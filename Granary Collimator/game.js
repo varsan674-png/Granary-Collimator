@@ -10,6 +10,8 @@ let paused = false;
 let lights = true;
 let time = 0;
 let dpr = 1;
+let alignmentOffset = -18;
+let alignmentLocked = false;
 
 function resize() {
   dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -126,7 +128,7 @@ function drawNarrowParticleBeams(w, h) {
   ctx.globalCompositeOperation = "screen";
 
   for (let bank = 0; bank < 3; bank++) {
-    const x = arrayX + bank * bankWidth * 1.12 + bankWidth / 2;
+    const x = arrayX + bank * bankWidth * 1.12 + bankWidth / 2 + alignmentOffset;
     for (let chute = 0; chute < 4; chute++) {
       const startY = arrayY + 12 + chute * ((bankHeight - 24) / 4) + bankHeight / 5.8 * .88;
       const endY = Math.min(h * .94, startY + h * (.12 + (chute % 2) * .025));
@@ -445,6 +447,80 @@ function checkRoute() {
 }
 
 document.getElementById("resetPuzzle").addEventListener("click", resetPuzzle);
+const alignLeft = document.getElementById("alignLeft");
+const alignRight = document.getElementById("alignRight");
+const lockAlignment = document.getElementById("lockAlignment");
+const alignmentValue = document.getElementById("alignmentValue");
+const alignmentMarker = document.getElementById("alignmentMarker");
+const tutorialMessage = document.getElementById("tutorialMessage");
+const tutorialSteps = [...document.querySelectorAll("#tutorialSteps li")];
+
+function updateAlignmentTutorial() {
+  const clamped = Math.max(-36, Math.min(36, alignmentOffset));
+  alignmentMarker.style.left = `${50 + (clamped / 36) * 50}%`;
+  alignmentValue.textContent = alignmentLocked ? "0 px // LOCKED" : `${alignmentOffset > 0 ? "+" : alignmentOffset < 0 ? "−" : ""}${Math.abs(alignmentOffset)} px`;
+
+  tutorialSteps.forEach((step, index) => {
+    step.classList.remove("active", "complete");
+    if (alignmentLocked) {
+      if (index < 3) step.classList.add("complete");
+    } else if (Math.abs(alignmentOffset) <= 3) {
+      if (index < 2) step.classList.add("complete");
+      if (index === 2) step.classList.add("active");
+    } else if (alignmentOffset === -18) {
+      if (index === 0) step.classList.add("active");
+    } else {
+      if (index < 1) step.classList.add("complete");
+      if (index === 1) step.classList.add("active");
+    }
+  });
+
+  if (alignmentLocked) {
+    tutorialMessage.textContent = "Alignment locked. Level 1 tutorial complete.";
+    lockAlignment.textContent = "UNLOCK";
+  } else if (Math.abs(alignmentOffset) <= 3) {
+    tutorialMessage.textContent = "Center acquired. Press LOCK to complete the tutorial.";
+  } else {
+    tutorialMessage.textContent = "Use the arrows or A/D keys to align the beams.";
+  }
+}
+
+function nudgeAlignment(amount) {
+  if (alignmentLocked) {
+    alignmentLocked = false;
+    lockAlignment.textContent = "LOCK";
+  }
+  alignmentOffset = Math.max(-36, Math.min(36, alignmentOffset + amount));
+  updateAlignmentTutorial();
+}
+
+alignLeft.addEventListener("click", () => nudgeAlignment(-3));
+alignRight.addEventListener("click", () => nudgeAlignment(3));
+lockAlignment.addEventListener("click", () => {
+  if (alignmentLocked) {
+    alignmentLocked = false;
+    lockAlignment.textContent = "LOCK";
+  } else if (Math.abs(alignmentOffset) <= 3) {
+    alignmentOffset = 0;
+    alignmentLocked = true;
+  } else {
+    tutorialMessage.textContent = "Alignment is outside tolerance. Center the array first.";
+  }
+  updateAlignmentTutorial();
+});
+
+window.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+    event.preventDefault();
+    nudgeAlignment(-3);
+  }
+  if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+    event.preventDefault();
+    nudgeAlignment(3);
+  }
+  if (event.key === "Enter" || event.key === " ") lockAlignment.click();
+});
+
 pauseButton.addEventListener("click", () => {
   paused = !paused;
   pauseButton.textContent = paused ? "RESUME" : "PAUSE";
@@ -458,4 +534,5 @@ lightsButton.addEventListener("click", () => {
 window.addEventListener("resize", resize);
 resize();
 resetPuzzle();
+updateAlignmentTutorial();
 render();

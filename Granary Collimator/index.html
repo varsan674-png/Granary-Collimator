@@ -37,9 +37,32 @@
         </div>
         <p class="puzzle-help">Click tiles to rotate. Route grain from IN to the silo.</p>
       </section>
+      <section class="tutorial-panel" aria-label="Level 1 alignment tutorial">
+        <div class="tutorial-kicker">LEVEL 1 // TRAINING</div>
+        <h2>Controlled Alignment</h2>
+        <ol id="tutorialSteps">
+          <li class="active" data-step="1"><span>01</span> Observe the target apertures.</li>
+          <li data-step="2"><span>02</span> Nudge the ray array into alignment.</li>
+          <li data-step="3"><span>03</span> Hold center and lock alignment.</li>
+        </ol>
+        <div class="alignment-readout">
+          <span>ARRAY OFFSET</span>
+          <strong id="alignmentValue">−18 px</strong>
+        </div>
+        <div class="alignment-meter" aria-hidden="true">
+          <div class="alignment-center"></div>
+          <div id="alignmentMarker" class="alignment-marker"></div>
+        </div>
+        <div class="alignment-controls">
+          <button id="alignLeft" type="button" aria-label="Move alignment left">◀</button>
+          <button id="lockAlignment" type="button">LOCK</button>
+          <button id="alignRight" type="button" aria-label="Move alignment right">▶</button>
+        </div>
+        <p id="tutorialMessage" class="tutorial-message">Use arrow keys or controls to center the array.</p>
+      </section>
       <div class="setting-label">
         <span>SECTOR</span>
-        <strong>TERRACES / LOWER EAST</strong>
+        <strong>LEVEL 1 // CONTROLLED ALIGNMENT</strong>
       </div>
     </section>
 
