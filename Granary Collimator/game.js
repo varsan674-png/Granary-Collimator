@@ -203,14 +203,23 @@ function drawCyanBarrierPhase(w, h) {
 
 function drawCloggedAugerHoppers(w, h) {
   const hopperStatus = document.getElementById("hopperStatus");
-  hopperStatus.textContent = "CLOGGED × 2";
+  hopperStatus.textContent = currentLevel === 2 ? "MOVING HAZARDS × 2" : "HAZARDS ARMED × 2";
 
   ctx.save();
   [0, 1].forEach(index => {
-    const x = w * (.22 + index * .16);
+    const travel = currentLevel === 2 ? Math.sin(time * (1.35 + index * .18) + index * 1.9) * w * .025 : 0;
+    const x = w * (.22 + index * .16) + travel;
     const y = h * .78;
     const width = w * .105;
     const hopperHeight = h * .105;
+
+    if (currentLevel === 2) {
+      ctx.strokeStyle = "rgba(255,74,58,.72)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 5]);
+      ctx.strokeRect(x - width * .52, y - hopperHeight * 1.12, width * 1.04, hopperHeight * 1.32);
+      ctx.setLineDash([]);
+    }
 
     ctx.fillStyle = "#34352f";
     ctx.beginPath();
@@ -467,6 +476,7 @@ const pressureSection = document.getElementById("pressureSection");
 const pressureValue = document.getElementById("pressureValue");
 const pressureBar = document.getElementById("pressureBar");
 const finaleHoldDisplay = document.getElementById("finaleHold");
+const levelSectorLabel = document.getElementById("levelSectorLabel");
 
 function updateAlignmentTutorial() {
   const clamped = Math.max(-36, Math.min(36, alignmentOffset));
@@ -537,6 +547,7 @@ levelTwoButton.addEventListener("click", () => {
   pressure = 42;
   finaleHold = 0;
   tutorialPanel.classList.add("level-two");
+  levelSectorLabel.textContent = "LEVEL 2 // HIGH-PRESSURE FINALE";
   tutorialLevel.textContent = "LEVEL 2 // HIGH-PRESSURE FINALE";
   tutorialTitle.textContent = "Final Alignment";
   pressureSection.hidden = false;
@@ -562,7 +573,8 @@ function updateHighPressure() {
 
   if (!alignmentLocked) {
     const drift = Math.sin(time * 2.2) * (1.2 + pressure / 55);
-    alignmentOffset = Math.max(-36, Math.min(36, alignmentOffset + drift * .018));
+    const hopperHazard = (Math.sin(time * 1.35) + Math.sin(time * 1.53 + 1.9)) * 0.018;
+    alignmentOffset = Math.max(-36, Math.min(36, alignmentOffset + drift * .018 + hopperHazard));
   }
 
   if (alignmentLocked && Math.abs(alignmentOffset) <= 1) {
