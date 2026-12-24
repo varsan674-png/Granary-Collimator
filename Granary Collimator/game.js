@@ -80,6 +80,40 @@ function drawChuteArrays(w, h) {
   ctx.fillRect(arrayX - 5, arrayY - 12, bankWidth * 3.36, 5);
 }
 
+function drawTargetApertures(w, h) {
+  const arrayX = w * .72;
+  const arrayY = h * .58;
+  const bankWidth = Math.max(34, w * .045);
+  const bankHeight = h * .23;
+
+  ctx.save();
+  for (let bank = 0; bank < 3; bank++) {
+    const x = arrayX + bank * bankWidth * 1.12 + bankWidth / 2;
+    for (let chute = 0; chute < 4; chute++) {
+      const startY = arrayY + 12 + chute * ((bankHeight - 24) / 4) + bankHeight / 5.8 * .88;
+      const targetY = Math.min(h * .94, startY + h * (.12 + (chute % 2) * .025));
+      const pulse = 1 + Math.sin(time * 2.4 + bank * 1.7 + chute) * .12;
+
+      ctx.fillStyle = "#24261f";
+      ctx.beginPath();
+      ctx.ellipse(x, targetY, 7 * pulse, 3.2 * pulse, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = lights ? "rgba(228, 255, 222, .72)" : "rgba(228, 255, 222, .22)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(x, targetY, 5.2 * pulse, 2.1 * pulse, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = lights ? "rgba(223,174,98,.78)" : "rgba(223,174,98,.24)";
+      ctx.beginPath();
+      ctx.arc(x, targetY, 1.1 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
 function drawNarrowParticleBeams(w, h) {
   if (!lights) return;
 
@@ -155,6 +189,7 @@ function drawScene(w, h) {
   ctx.fillRect(40,380,270,120);
   ctx.restore();
   drawChuteArrays(w, h);
+  drawTargetApertures(w, h);
   drawNarrowParticleBeams(w, h);
 
   const beltY = h * .49;
